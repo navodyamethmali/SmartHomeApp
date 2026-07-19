@@ -18,7 +18,7 @@ export default function IronCard({ floorId, device }: { floorId: string; device:
     <View style={styles.card}>
       <Text style={styles.title}>{device.id} (Iron)</Text>
       <Text>Status: {device.state}</Text>
-      <Text>Max on: {device.maxOnDuration || 900}s</Text>
+      <Text>Max on: {device.maxOnDuration || 30}s</Text>
       <Switch value={isOn} onValueChange={toggle} />
     </View>
   );
