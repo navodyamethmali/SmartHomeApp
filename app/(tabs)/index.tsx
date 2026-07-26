@@ -1,7 +1,7 @@
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from "react-native";
 import { useEffect, useState } from "react";
 import { ref, onValue } from "firebase/database";
-import { db} from "../../firebaseConfig";
+import { db } from "../../firebaseConfig";
 import { useRouter } from "expo-router";
 
 type Floor = { id: string; name: string };
