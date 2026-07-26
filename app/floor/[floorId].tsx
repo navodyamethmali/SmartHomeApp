@@ -35,7 +35,7 @@ export default function FloorDashboardScreen() {
       case "light":
         return <LightCard key={device.id} floorId={floorId!} device={device} />;
       case "camera":
-        return <CameraCard key={device.id} device={device} />;
+        return <CameraCard key={device.id} floorId={floorId!} device={device} />;
       default:
         return null;
     }
