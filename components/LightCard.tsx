@@ -66,6 +66,34 @@ export default function LightCard({ floorId, device }: { floorId: string; device
     }
   }, [device.schedule, modalVisible]);
 
+  // Scheduler Logic: Track current local time in "HH:MM" 24h format
+  const [currentTimeStr, setCurrentTimeStr] = useState<string>("");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      setCurrentTimeStr(`${h}:${m}`);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Monitor schedule boundaries and toggle light
+  useEffect(() => {
+    if (!device.schedule || !device.schedule.start || !device.schedule.end) return;
+
+    const { start, end } = device.schedule;
+
+    if (currentTimeStr === start && device.state !== "ON") {
+      const deviceRef = ref(db, `smarthome/floors/${floorId}/devices/${device.id}`);
+      update(deviceRef, { state: "ON" });
+    } else if (currentTimeStr === end && device.state !== "OFF") {
+      const deviceRef = ref(db, `smarthome/floors/${floorId}/devices/${device.id}`);
+      update(deviceRef, { state: "OFF" });
+    }
+  }, [currentTimeStr, device.schedule, device.state, floorId, device.id]);
+
   const togglePower = (targetState: "ON" | "OFF") => {
     const deviceRef = ref(db, `smarthome/floors/${floorId}/devices/${device.id}`);
     update(deviceRef, { state: targetState });
@@ -74,8 +102,29 @@ export default function LightCard({ floorId, device }: { floorId: string; device
   const handleSaveSchedule = () => {
     const start24 = convert12To24(schedStart);
     const end24 = convert12To24(schedEnd);
-    const deviceRef = ref(db, `smarthome/floors/${floorId}/devices/${device.id}/schedule`);
-    update(deviceRef, { start: start24, end: end24 });
+
+    // Calculate initial state immediately
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, "0");
+    const m = String(now.getMinutes()).padStart(2, "0");
+    const currentStr = `${h}:${m}`;
+
+    let targetState = "OFF";
+    if (start24 < end24) {
+      if (currentStr >= start24 && currentStr < end24) {
+        targetState = "ON";
+      }
+    } else {
+      if (currentStr >= start24 || currentStr < end24) {
+        targetState = "ON";
+      }
+    }
+
+    const deviceRef = ref(db, `smarthome/floors/${floorId}/devices/${device.id}`);
+    update(deviceRef, {
+      schedule: { start: start24, end: end24 },
+      state: targetState,
+    });
     alert("Schedule updated successfully!");
   };
 
