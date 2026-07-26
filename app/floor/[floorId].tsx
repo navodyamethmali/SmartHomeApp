@@ -1,6 +1,6 @@
 import { View, FlatList, StyleSheet } from "react-native";
 import { useEffect, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, Stack } from "expo-router";
 import { ref, onValue } from "firebase/database";
 import { db } from "../../firebaseConfig";
 import OutletCard from "../../components/OutletCard";
@@ -12,13 +12,16 @@ import CameraCard from "../../components/CameraCard";
 export default function FloorDashboardScreen() {
   const { floorId } = useLocalSearchParams<{ floorId: string }>();
   const [devices, setDevices] = useState<any[]>([]);
+  const [floorName, setFloorName] = useState<string>("");
 
   useEffect(() => {
     if (!floorId) return;
-    const devicesRef = ref(db, `smarthome/floors/${floorId}/devices`);
-    const unsubscribe = onValue(devicesRef, (snapshot) => {
+    const floorRef = ref(db, `smarthome/floors/${floorId}`);
+    const unsubscribe = onValue(floorRef, (snapshot) => {
       const data = snapshot.val() || {};
-      const list = Object.keys(data).map((key) => ({ id: key, ...data[key] }));
+      setFloorName(data.name || "");
+      const devicesData = data.devices || {};
+      const list = Object.keys(devicesData).map((key) => ({ id: key, ...devicesData[key] }));
       setDevices(list);
     });
     return () => unsubscribe();
@@ -43,6 +46,16 @@ export default function FloorDashboardScreen() {
 
   return (
     <View style={styles.container}>
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          title: floorName || (floorId ? floorId.charAt(0).toUpperCase() + floorId.slice(1) : "Floor Details"),
+          headerStyle: { backgroundColor: "#f8fafc" },
+          headerTintColor: "#0f172a",
+          headerTitleStyle: { fontWeight: "700" },
+          headerShadowVisible: false,
+        }}
+      />
       <FlatList
         data={devices}
         keyExtractor={(item) => item.id}
@@ -53,4 +66,10 @@ export default function FloorDashboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({ container: { flex: 1, padding: 10 } });
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: "#f8fafc",
+  },
+});
