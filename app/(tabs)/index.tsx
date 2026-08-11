@@ -12,11 +12,13 @@ import {
   StatusBar,
   Alert,
   DimensionValue,
+  Platform,
 } from "react-native";
 import { ref, onValue, set } from "firebase/database";
 import { db } from "../../firebaseConfig";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import WebDashboard from "../../components/WebDashboard/WebDashboard";
 
 type Device = {
   id?: string;
@@ -39,6 +41,7 @@ type Floor = {
 
 export default function FloorListScreen() {
   const [floors, setFloors] = useState<Floor[]>([]);
+  const [isWebView, setIsWebView] = useState(Platform.OS === "web");
   const [modalVisible, setModalVisible] = useState(false);
   const [floorIdInput, setFloorIdInput] = useState("");
   const [floorNameInput, setFloorNameInput] = useState("");
@@ -273,6 +276,10 @@ export default function FloorListScreen() {
       </View>
     );
   };
+
+  if (isWebView) {
+    return <WebDashboard />;
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>

@@ -100,7 +100,7 @@ export default function StartingScreen() {
         </View>
 
         {/* Main Title */}
-        <Text style={styles.titleText}>SmartNest</Text>
+        <Text style={styles.titleText}>SmartHome</Text>
 
         {/* Subtitle */}
         <Text style={styles.subtitleText}>
