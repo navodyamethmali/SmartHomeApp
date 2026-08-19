@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+# SmartHomeApp 🏠
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform Smart Home automation application built with **React Native and Expo**. The application allows users to monitor and control IoT devices through a dynamic floor-based dashboard.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+- 🏠 Floor-based Smart Home dashboard
+- 💡 Control and monitor smart lights
+- 🔌 Control power outlets
+- 👕 Smart iron safety auto-shutdown timer
+- 🔄 Real-time device synchronization
+- ⏰ Customizable device schedules
+- 📹 Camera monitoring
+- 🎛️ Multi-switch device control
+- 🌐 Web and mobile support
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Technologies
 
-2. Start the app
+- React Native
+- Expo
+- TypeScript
+- Firebase Realtime Database
+- Expo Router
+- React Native Reanimated
+- REST APIs
 
-   ```bash
-   npx expo start
-   ```
+## 🌐 Live Demo
 
-In the output, you'll find options to open the app in a
+[Open Web Simulator](https://smarthomeapp-rerdzraqm-navo8.vercel.app)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 APK
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+[Download Android APK](https://expo.dev/accounts/samaji/projects/SmartHomeApp/builds/b37e2860-91b5-4b41-a9b6-c95e089dc0c9)
 
-## Get a fresh project
+> If you see an **"Account Not Found"** screen when opening the APK link, log out of your Expo account and open the link again.
 
-When you're ready, run:
+## 🎥 Demonstration
+
+[Watch Demo Video](https://drive.google.com/file/d/18bO0gKmSDatgjtKUFHdcMmouSSv5OLzH/view?usp=sharing)
+
+## 💻 Installation
+
+### 1. Clone the repository
 
 ```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+git clone https://github.com/navodyamethmali/SmartHomeApp.git
+cd SmartHomeApp
